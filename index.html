@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamoun Hamza</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 27.26A13 13 0 1 1 22.5 27.26V11L16 19.5 9.5 11Z' fill='none' stroke='%2328285D' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
+<style>
+/* Styled to match rudiosman.net: Inter, shadcn neutral tokens, brand blue #0D2CA9, #F5F6F8 band */
+:root{color-scheme:light;--background:#fff;--foreground:#0a0a0a;--primary:#171717;--primary-fg:#fafafa;--muted:#f5f5f5;--muted-fg:#737373;--border:#e5e5e5;--ring:#a1a1a1;--brand:#144bb7;--case:#0D2CA9;--case-hover:#09217F;--band:#F5F6F8;--art-a:#0D2CA9;--art-b:#0a0a0a;--logo:#28285D}
+.dark{color-scheme:dark;--background:#0a0a0a;--foreground:#fafafa;--primary:#fafafa;--primary-fg:#171717;--muted:#262626;--muted-fg:#a1a1a1;--border:#262626;--ring:#525252;--brand:#73a3fc;--case:#73a3fc;--case-hover:#9bbcfd;--band:rgba(38,38,38,.4);--art-a:#73a3fc;--art-b:#fafafa;--logo:#fafafa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:14px;line-height:20px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-fg)}
+.container{max-width:72rem;margin:0 auto}
+:focus-visible{outline:2px solid var(--ring);outline-offset:4px;border-radius:6px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+header.scrolled{background:color-mix(in srgb,var(--background) 85%,transparent);backdrop-filter:blur(12px);border-bottom-color:var(--border)}
+nav{max-width:80rem;margin:0 auto;padding:0 24px}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--logo)}
+.logo span{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:500;letter-spacing:-.005em;color:var(--logo)}
+@media(max-width:767px){.logo svg{width:30px;height:30px}.logo span{font-size:18px}}
+.right{display:flex;align-items:center;gap:32px}
+.links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.links a{font-size:15px;color:var(--muted-fg);transition:color .2s}
+.links a:hover,.links a.on{color:var(--foreground)}
+.links a.on{font-weight:500}
+.icon{padding:8px;border:0;background:none;color:var(--foreground);border-radius:10px;cursor:pointer;transition:background .2s}
+.icon:hover{background:color-mix(in srgb,var(--muted) 50%,transparent)}
+.menu{display:none}
+.mob{display:none;padding:8px 24px 16px;background:var(--background);border-bottom:1px solid var(--border)}
+.mob a{display:block;padding:12px 0;color:var(--muted-fg)}
+.mob.open{display:block}
+
+/* hero */
+#home{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:64px 24px 0;margin-bottom:-11svh}
+.hero{width:100%;max-width:1100px;margin:0 auto;text-align:center}
+.hero .eyebrow{margin-bottom:32px;animation:fade .8s ease both}
+.headline{font-weight:700;margin-bottom:32px;display:grid;align-items:center;font-size:clamp(28px,7.5vw,32px);line-height:1.1}
+.headline>span{grid-area:1/1}
+.ghost{visibility:hidden;user-select:none}
+.caret{animation:pulse 1s cubic-bezier(.4,0,.6,1) infinite;font-weight:700}
+.static{display:none}
+.tagline{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--foreground) 70%,transparent);line-height:1.625;margin-bottom:48px;text-wrap:balance}
+.tagline span{display:inline-block}
+.tagline b{color:var(--brand);font-weight:700}
+.id{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:48px;animation:fade .8s .3s ease both}
+.who{display:flex;align-items:center;gap:12px}
+.ava{width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--muted);border:1px solid var(--border);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--muted-fg);filter:grayscale(1)}
+.who p{font-size:16px;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;font-size:14px;color:var(--muted-fg)}
+.meta div,.meta a{display:flex;align-items:center;gap:6px}
+.meta a{padding:4px 8px;margin:0 -8px;border-radius:8px;color:color-mix(in srgb,var(--foreground) 75%,transparent);transition:background .2s,color .2s}
+.meta a:hover{background:var(--muted);color:var(--foreground)}
+.ctas{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;animation:fade .8s .45s ease both}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:10px;font:500 16px/24px inherit;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s;border:1px solid transparent;color:var(--foreground)}
+.btn.fill{background:var(--muted)}
+.btn.fill:hover{background:color-mix(in srgb,var(--foreground) 10%,transparent);border-color:var(--border)}
+.btn.line{border-color:var(--border);background:none}
+.btn.line:hover{background:var(--muted);border-color:color-mix(in srgb,var(--foreground) 20%,transparent)}
+
+/* sections */
+.sec{padding:128px 24px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+#projects .eyebrow{margin-bottom:16px}
+.lede{max-width:56rem;margin-bottom:32px;font-size:18px;line-height:1.625;color:var(--muted-fg);text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.card{display:block;margin:-12px;padding:12px;border-radius:14px;border:1px solid transparent;transition:background .3s,border-color .3s,opacity .7s,transform .7s}
+.card:hover{background:color-mix(in srgb,var(--muted) 60%,transparent);border-color:var(--border)}
+.thumb{overflow:hidden;border-radius:10px;margin-bottom:16px}
+.thumb div{aspect-ratio:3/2;background:var(--muted);transition:transform .5s;position:relative}
+.card:hover .thumb div{transform:scale(1.05)}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;color:var(--case)}
+.card h3{font-size:20px;line-height:28px;font-weight:600}
+.card .desc{margin-top:6px;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+
+#experience{background:var(--band);padding:112px 24px}
+.ew{max-width:42rem}
+.ew .eyebrow{margin-bottom:16px}
+.ew h2{font-size:30px;line-height:36px;font-weight:600;margin-bottom:16px;text-wrap:balance}
+.ew>p{color:var(--muted-fg);line-height:1.625;margin-bottom:24px;text-wrap:pretty}
+.xp{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--border)}
+.xp li{padding:14px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.xp b{font-weight:600}
+.xp span{color:var(--muted-fg)}
+.case{display:inline-flex;align-items:center;gap:8px;border-radius:10px;background:var(--case);padding:12px 24px;font-size:14px;font-weight:600;color:#fff;transition:background .2s}
+.dark .case{color:#0a0a0a}
+.case:hover{background:var(--case-hover)}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+.portrait{aspect-ratio:4/5;width:100%;border-radius:14px;border:1px solid var(--border);background:var(--muted);overflow:hidden;position:relative}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.about .eyebrow{margin-bottom:40px}
+.paras{display:flex;flex-direction:column;gap:24px;margin-bottom:48px}
+.paras p{font-size:18px;line-height:1.625;color:var(--muted-fg)}
+.about h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-fg);font-weight:400;margin-bottom:24px}
+.skills{display:flex;flex-wrap:wrap;gap:0 8px;list-style:none;margin:0;padding:0;line-height:1.625}
+.skills li:not(:last-child)::after{content:"·";margin-left:8px;color:color-mix(in srgb,var(--muted-fg) 60%,transparent)}
+
+#contact{padding:96px 24px}
+.ct{max-width:56rem;margin:0 auto;text-align:center}
+.ct h2{font-size:clamp(36px,5vw,48px);line-height:1;font-weight:700;margin-bottom:16px}
+.ct>p{font-size:18px;color:var(--muted-fg);max-width:42rem;margin:0 auto 32px;text-wrap:pretty}
+.acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.send{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px;border-radius:8px;background:var(--primary);color:var(--primary-fg);font-size:14px;font-weight:500;transition:opacity .2s}
+.send:hover{opacity:.9}
+.copy{border:0;background:none;font:14px/20px inherit;font-family:inherit;color:var(--muted-fg);cursor:pointer;text-underline-offset:4px}
+.copy:hover{color:var(--foreground);text-decoration:underline}
+#status{height:20px;font-size:14px;color:var(--muted-fg)}
+footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;font-size:14px;color:var(--muted-fg)}
+
+@keyframes pulse{50%{opacity:.5}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(min-width:768px){.headline{font-size:40px}.tagline{font-size:16px}#home{margin-bottom:-17svh}.who p{font-size:18px}#experience{padding:112px 32px}.sec{padding:128px 32px}}
+@media(min-width:1024px){.headline{font-size:56px}.ct h2{font-size:48px}}
+@media(max-width:767px){.links,.right>.theme-d{display:none}.menu{display:block}.right{gap:8px}.grid{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr);gap:48px}.portrait{max-width:24rem;margin:0 auto}.card,#projects .eyebrow,.lede,.about .eyebrow,.paras,.ew{text-align:center}.ew{margin:0 auto}.ctas{flex-direction:column}.xp li{justify-content:center;text-align:center;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.headline>span:not(.static){display:none}.headline .static{display:block}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav aria-label="Main">
+    <div class="bar">
+      <a class="logo" href="#home" aria-label="Mamoun Hamza, home">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 27.26A13 13 0 1 1 22.5 27.26V11L16 19.5 9.5 11Z" stroke="var(--logo)" stroke-width="3.2" stroke-linejoin="round"/></svg>
+        <span>Mamoun Hamza</span>
+      </a>
+      <div class="right">
+        <ul class="links">
+          <li><a href="#home" class="on">Home</a></li>
+          <li><a href="#projects">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="icon" id="theme" type="button" aria-label="Toggle dark mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mob" id="mob">
+    <a href="#home">Home</a><a href="#projects">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<section id="home">
+  <div class="hero">
+    <p class="eyebrow">software engineer | data scientist</p>
+    <h1 class="headline" id="headline">
+      <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">I build software that turns data into decisions.</span>
+      <span class="ghost" aria-hidden="true">I build software that turns data into decisions.|</span>
+      <span class="ghost" aria-hidden="true">I turn complex 3D scans into measurable insight.|</span>
+      <span class="ghost" aria-hidden="true">I turn machine learning into tools people use.|</span>
+      <span aria-hidden="true" id="typed"></span>
+      <span class="static" aria-hidden="true">I build software that turns data into decisions.</span>
+    </h1>
+    <p class="tagline"><span>Data-driven.</span> <b>Engineering-focused.</b> <span>Product-minded.</span></p>
+    <div class="id">
+      <div class="who">
+        <div class="ava"><img src="avatar.jpg" alt="Portrait of Mamoun Hamza" width="44" height="44" style="width:100%;height:100%;object-fit:cover"></div>
+        <p>Mamoun Hamza</p>
+      </div>
+      <div class="meta">
+        <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>San Diego, CA</span></div>
+        <span aria-hidden="true">•</span>
+        <a href="https://github.com/mamounhamza" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>View on GitHub</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ctas">
+      <a class="btn fill" href="#projects">View My Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a class="btn line" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="sec">
+  <div class="container">
+    <h2 class="eyebrow reveal">Selected Work</h2>
+    <p class="lede reveal">These projects build on my research and internship experience, from imaging pipelines at a national lab to machine learning apps and my own products, with a focus on turning messy data into software people can use.</p>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="ew reveal">
+      <p class="eyebrow">Research &amp; Internships</p>
+      <h2>Experience</h2>
+      <p>Hands-on work across national labs, university research and industry analytics, building data pipelines, models and dashboards on real problems.</p>
+      <ul class="xp" id="xp"></ul>
+      <a class="case" href="https://github.com/mamounhamza" target="_blank" rel="noopener noreferrer">View My GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <div class="container about">
+    <figure class="portrait reveal" style="margin:0">
+      <img src="portrait.jpg" alt="Professional portrait of Mamoun Hamza in a black crewneck against a white background" width="800" height="1000" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%">
+    </figure>
+    <div>
+      <h2 class="eyebrow reveal">About Me</h2>
+      <div class="paras reveal">
+        <p>I'm a Data Science student at UC San Diego's Halıcıoğlu Data Science Institute, focused on software engineering. I started at Ohlone College in Fremont, where I earned associate degrees in Computer Science and Applied Mathematics before transferring to UCSD as a direct admit.</p>
+        <p>As a first-generation college student, I've built my experience across very different settings: Python pipelines for 3D CT imaging at Lawrence Livermore National Laboratory, AI research mentorship at Stanford, analytics at HP Tech Ventures and BayLinks, and data science research at UCSD's Shiley Eye Institute.</p>
+        <p>What ties it together is turning complex data into practical tools. I'm currently looking for software engineering internships for Summer 2027.</p>
+      </div>
+      <div class="reveal">
+        <h3>Areas of Expertise</h3>
+        <ul class="skills">
+          <li>Software Engineering</li><li>Python</li><li>Data Structures &amp; Algorithms</li><li>Machine Learning</li><li>scikit-learn &amp; pandas</li><li>3D Image Analysis &amp; Segmentation</li><li>Data Pipelines</li><li>Data Visualization</li><li>Plotly &amp; Streamlit</li><li>Research &amp; Technical Communication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="ct reveal">
+    <h2>Let's Connect</h2>
+    <p>Interested in my work or have an internship, research or project opportunity? I'd welcome the chance to connect and talk about how I can contribute.</p>
+    <div class="acts">
+      <a class="send" href="mailto:mahamza@ucsd.edu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Send Me an Email</a>
+      <button class="copy" id="copy" type="button">Copy Email Address</button>
+      <p id="status" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Mamoun Hamza. All rights reserved.</footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* projects */
+  const projects=[
+    {tag:'ML Engineering · Medical Imaging',t:'3D CT Imaging Pipelines',d:'Python pipelines for processing and analyzing 3D CT scans, built during my ML engineering internship at Lawrence Livermore National Laboratory.',art:'ct'},
+    {tag:'Machine Learning · Data Visualization',t:'Exoplanet Habitability Classifier',d:'Classifies NASA exoplanets by habitability with pandas and scikit-learn, plus an interactive Plotly and Streamlit app.',art:'planet'},
+    {tag:'Research · Image Analysis',t:'Glaucoma Imaging Research',d:'Undergraduate data science research in the Ju Lab at UCSD\'s Shiley Eye Institute.',art:'eye'},
+    {tag:'Product · E-commerce Analytics',t:'Video-to-Revenue Dashboard',d:'In development: connects a Shopify store to social accounts and ranks which videos drove revenue.',art:'bars'}
+  ];
+  const A='var(--art-a)',B='var(--art-b)';
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const art={
+    ct(){let o='';seed=11;for(let y=8;y<200;y+=8)for(let x=6;x<300;x+=8){const r=Math.hypot((x-150)/105,(y-100)/80);let v=r<1?(.55+.45*Math.cos(r*9))*(1-r*.4):0;if(Math.hypot((x-175)/24,(y-85)/18)<1)v*=.1;const rr=v*3.2+rnd()*.4-.2;if(rr>.35)o+=`<circle cx="${x}" cy="${y}" r="${rr.toFixed(2)}" fill="${B}" opacity=".8"/>`}return o+`<rect x="30" y="118" width="240" height="2.5" fill="${A}"/>`},
+    planet(){let o=`<ellipse cx="150" cy="100" rx="122" ry="44" fill="none" stroke="${A}" stroke-width="10" opacity=".85"/>`;[80,170].forEach(rx=>o+=`<ellipse cx="150" cy="100" rx="${rx}" ry="${rx*.36}" fill="none" stroke="${B}" stroke-width="1" opacity=".5"/>`);o+=`<circle cx="150" cy="100" r="17" fill="${B}"/>`;seed=5;for(let i=0;i<50;i++){const a=rnd()*6.283,rx=45+rnd()*130;o+=`<circle cx="${(150+Math.cos(a)*rx).toFixed(1)}" cy="${(100+Math.sin(a)*rx*.36).toFixed(1)}" r="${(1+rnd()*2.4).toFixed(1)}" fill="${B}" opacity=".7"/>`}return o},
+    eye(){let o=`<circle cx="150" cy="100" r="82" fill="none" stroke="${B}" stroke-width="1" opacity=".5"/>`;seed=3;for(let k=0;k<9;k++){let a=k/9*6.283+rnd()*.3,x=170,y=95,d=`M${x} ${y}`;for(let s=0;s<5;s++){a+=rnd()*.5-.25;x+=Math.cos(a)*14;y+=Math.sin(a)*14;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}o+=`<path d="${d}" fill="none" stroke="${B}" stroke-width="${(2.4-k*.15).toFixed(1)}" stroke-linecap="round" opacity=".8"/>`}return o+`<circle cx="170" cy="95" r="19" fill="var(--muted)" stroke="${B}" stroke-width="1.5"/><circle cx="170" cy="95" r="9" fill="${A}"/>`},
+    bars(){const v=[.92,.71,.55,.41,.31,.22];let o='';v.forEach((w,i)=>{const y=32+i*24;o+=`<rect x="56" y="${y}" width="${(w*190).toFixed(0)}" height="14" rx="3" fill="${i?B:A}" opacity="${i?.75:1}"/><rect x="34" y="${y}" width="14" height="14" rx="3" fill="none" stroke="${B}" stroke-width="1.2" opacity=".6"/>`});return o}
+  };
+  document.getElementById('cards').innerHTML=projects.map(p=>`
+    <a class="card reveal" href="#projects">
+      <div class="thumb"><div><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.art]()}</svg></div></div>
+      <p class="tag">${esc(p.tag)}</p>
+      <h3>${esc(p.t)}</h3>
+      <p class="desc">${esc(p.d)}</p>
+    </a>`).join('');
+
+  /* experience */
+  const xp=[['Undergraduate Researcher','Ju Lab, Shiley Eye Institute, UCSD'],['ML Engineering Intern','Lawrence Livermore National Laboratory'],['AI Research Mentee','Stanford University'],['Data Analytics Extern','HP Tech Ventures'],['Data Analyst Intern','BayLinks'],['Tutor','Ohlone College']];
+  document.getElementById('xp').innerHTML=xp.map(([r,o])=>`<li><b>${esc(r)}</b><span>${esc(o)}</span></li>`).join('');
+
+  /* typewriter */
+  const lines=['I build software that turns data into decisions.','I turn complex 3D scans into measurable insight.','I turn machine learning into tools people use.'];
+  const typed=document.getElementById('typed');
+  let li=0,ci=0,del=false;
+  const render=()=>{const s=lines[li].slice(0,ci);const sp=s.lastIndexOf(' ');typed.innerHTML=esc(s.slice(0,sp+1))+`<span style="white-space:pre">${esc(s.slice(sp+1))}<span class="caret">|</span></span>`};
+  const step=()=>{
+    if(!del){ci++;render();if(ci===lines[li].length){del=true;return setTimeout(step,2200)}return setTimeout(step,55)}
+    ci--;render();if(ci===0){del=false;li=(li+1)%lines.length;return setTimeout(step,350)}setTimeout(step,28);
+  };
+  step();
+
+  /* header on scroll + active link */
+  const hdr=document.getElementById('hdr');
+  const navs=[...document.querySelectorAll('.links a')];
+  const ids=['home','projects','about','contact'];
+  const onScroll=()=>{
+    hdr.classList.toggle('scrolled',scrollY>10);
+    let cur='home';for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=id}
+    navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  };
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* reveal on scroll (everything is visible if observer is unavailable) */
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+    els.forEach(e=>io.observe(e));
+    setTimeout(()=>els.forEach(e=>e.classList.add('in')),2500);
+  }else els.forEach(e=>e.classList.add('in'));
+
+  /* theme toggle */
+  const root=document.documentElement;
+  try{if(localStorage.getItem('theme')==='dark')root.classList.add('dark')}catch(e){}
+  document.getElementById('theme').addEventListener('click',()=>{root.classList.toggle('dark');try{localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light')}catch(e){}});
+
+  /* mobile menu */
+  const mob=document.getElementById('mob'),mb=document.getElementById('menu');
+  mb.addEventListener('click',()=>{const o=mob.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+
+  /* copy email */
+  const st=document.getElementById('status');
+  document.getElementById('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('mahamza@ucsd.edu');st.textContent='Email copied to clipboard'}
+    catch(e){st.textContent='mahamza@ucsd.edu'}
+    setTimeout(()=>st.textContent='',3000);
+  });
+}
+</script>
+</body>
+</html>
