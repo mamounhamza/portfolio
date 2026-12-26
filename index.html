@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
 <style>
-/* Styled to match rudiosman.net: Inter, shadcn neutral tokens, brand blue #0D2CA9, #F5F6F8 band */
 :root{color-scheme:light;--background:#fff;--foreground:#0a0a0a;--primary:#171717;--primary-fg:#fafafa;--muted:#f5f5f5;--muted-fg:#737373;--border:#e5e5e5;--ring:#a1a1a1;--brand:#144bb7;--case:#0D2CA9;--case-hover:#09217F;--band:#F5F6F8;--art-a:#0D2CA9;--art-b:#0a0a0a;--logo:#28285D}
 .dark{color-scheme:dark;--background:#0a0a0a;--foreground:#fafafa;--primary:#fafafa;--primary-fg:#171717;--muted:#262626;--muted-fg:#a1a1a1;--border:#262626;--ring:#525252;--brand:#73a3fc;--case:#73a3fc;--case-hover:#9bbcfd;--band:rgba(38,38,38,.4);--art-a:#73a3fc;--art-b:#fafafa;--logo:#fafafa}
 *{box-sizing:border-box;min-width:0}
@@ -77,14 +76,27 @@ nav{max-width:80rem;margin:0 auto;padding:0 24px}
 .lede{max-width:56rem;margin-bottom:32px;font-size:18px;line-height:1.625;color:var(--muted-fg);text-wrap:pretty}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .card{display:block;margin:-12px;padding:12px;border-radius:14px;border:1px solid transparent;transition:background .3s,border-color .3s,opacity .7s,transform .7s}
-.card:hover{background:color-mix(in srgb,var(--muted) 60%,transparent);border-color:var(--border)}
 .thumb{overflow:hidden;border-radius:10px;margin-bottom:16px}
-.thumb div{aspect-ratio:3/2;background:var(--muted);transition:transform .5s;position:relative}
-.card:hover .thumb div{transform:scale(1.05)}
+.thumb div{aspect-ratio:3/2;background:var(--muted);position:relative}
 .thumb svg{position:absolute;inset:0;width:100%;height:100%}
 .tag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;color:var(--case)}
 .card h3{font-size:20px;line-height:28px;font-weight:600}
 .card .desc{margin-top:6px;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;margin:48px 0 96px}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0B1020}
+.shot img{width:100%;height:auto;transition:transform .5s}
+.shot:hover img{transform:scale(1.03)}
+.feature h3{font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:600;text-wrap:balance}
+.feature .desc{margin-top:12px;font-size:16px;line-height:1.625;color:var(--muted-fg);text-wrap:pretty}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;padding:20px 0;border-block:1px solid var(--border)}
+.stats div{display:flex;flex-direction:column}
+.stats dt{order:2;font-size:13px;line-height:1.4;color:var(--muted-fg)}
+.stats dd{margin:0 0 4px;font-size:22px;line-height:28px;font-weight:600;white-space:nowrap}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.go .text{font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:5px;transition:text-decoration-color .2s}
+.go .text:hover{text-decoration-color:currentColor}
+.sub{margin-bottom:28px}
 
 #experience{background:var(--band);padding:112px 24px}
 .ew{max-width:42rem}
@@ -125,7 +137,7 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(min-width:768px){.headline{font-size:40px}.tagline{font-size:16px}#home{margin-bottom:-17svh}.who p{font-size:18px}#experience{padding:112px 32px}.sec{padding:128px 32px}}
 @media(min-width:1024px){.headline{font-size:56px}.ct h2{font-size:48px}}
-@media(max-width:767px){.links,.right>.theme-d{display:none}.menu{display:block}.right{gap:8px}.grid{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr);gap:48px}.portrait{max-width:24rem;margin:0 auto}.card,#projects .eyebrow,.lede,.about .eyebrow,.paras,.ew{text-align:center}.ew{margin:0 auto}.ctas{flex-direction:column}.xp li{justify-content:center;text-align:center;flex-direction:column}}
+@media(max-width:767px){.links,.right>.theme-d{display:none}.menu{display:block}.right{gap:8px}.grid,.feature{grid-template-columns:minmax(0,1fr)}.feature{gap:28px;margin:40px 0 80px;text-align:center}.go{justify-content:center}.about{grid-template-columns:minmax(0,1fr);gap:48px}.portrait{max-width:24rem;margin:0 auto}.card,#projects .eyebrow,.lede,.about .eyebrow,.paras,.ew{text-align:center}.ew{margin:0 auto}.ctas{flex-direction:column}.xp li{justify-content:center;text-align:center;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.headline>span:not(.static){display:none}.headline .static{display:block}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
 </style>
 </head>
@@ -161,7 +173,7 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
 
 <section id="home">
   <div class="hero">
-    <p class="eyebrow">software engineer | data scientist</p>
+    <p class="eyebrow">ML Researcher | Data Scientist</p>
     <h1 class="headline" id="headline">
       <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">I build software that turns data into decisions.</span>
       <span class="ghost" aria-hidden="true">I build software that turns data into decisions.|</span>
@@ -196,7 +208,26 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
 <section id="projects" class="sec">
   <div class="container">
     <h2 class="eyebrow reveal">Selected Work</h2>
-    <p class="lede reveal">These projects build on my research and internship experience, from imaging pipelines at a national lab to machine learning apps and my own products, with a focus on turning messy data into software people can use.</p>
+    <p class="lede reveal">These projects build on my research and internship experience, from imaging pipelines at a national lab to a live machine learning app, with a focus on turning messy data into software people can use.</p>
+    <article class="feature reveal">
+      <a class="shot" href="https://heart-disease-new-hospital.streamlit.app/" target="_blank" rel="noopener noreferrer"><img src="heart-disease-app.jpg" alt="The live app: a form with a patient's details, the model's prediction, and a smiling cartoon patient beside a winged heart" width="908" height="605"></a>
+      <div>
+        <p class="tag">Machine Learning · Healthcare</p>
+        <h3>Does a heart disease model work at a new hospital?</h3>
+        <p class="desc">Sometimes. I trained a model at three hospitals and tested it on a fourth it had never seen, giving each of four hospitals a turn. Then I built an app that shows what the model predicts, why, and where it fails.</p>
+        <dl class="stats">
+          <div><dt>unseen hospitals where it held up</dt><dd>2 of 4</dd></div>
+          <div><dt>of sick women caught, against 85% of sick men</dt><dd>62%</dd></div>
+          <div><dt>patient records from four hospitals</dt><dd>920</dd></div>
+        </dl>
+        <div class="go">
+          <a class="case" href="https://heart-disease-new-hospital.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="text" href="https://github.com/mamounhamza/heart-disease-risk" target="_blank" rel="noopener noreferrer">Code</a>
+          <a class="text" href="https://github.com/mamounhamza/heart-disease-risk/blob/main/VALIDATION.md" target="_blank" rel="noopener noreferrer">Validation report</a>
+        </div>
+      </div>
+    </article>
+    <h2 class="eyebrow sub reveal">Research</h2>
     <div class="grid" id="cards"></div>
   </div>
 </section>
@@ -221,9 +252,9 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
     <div>
       <h2 class="eyebrow reveal">About Me</h2>
       <div class="paras reveal">
-        <p>I'm a Data Science student at UC San Diego's Halıcıoğlu Data Science Institute, focused on software engineering. I started at Ohlone College in Fremont, where I earned associate degrees in Computer Science and Applied Mathematics before transferring to UCSD as a direct admit.</p>
+        <p>I'm a Data Science student at UC San Diego's Halıcıoğlu Data Science Institute, focused on machine learning, with an interest in how it can help advance medicine. I started at Ohlone College in Fremont, where I earned associate degrees in Computer Science and Applied Mathematics before transferring to UCSD as a direct admit.</p>
         <p>As a first-generation college student, I've built my experience across very different settings: Python pipelines for 3D CT imaging at Lawrence Livermore National Laboratory, AI research mentorship at Stanford, analytics at HP Tech Ventures and BayLinks, and data science research at UCSD's Shiley Eye Institute.</p>
-        <p>What ties it together is turning complex data into practical tools. I'm currently looking for software engineering internships for Summer 2027.</p>
+        <p>What ties it together is turning complex data into practical tools. I'm currently looking for opportunities in tech for Summer 2027.</p>
       </div>
       <div class="reveal">
         <h3>Areas of Expertise</h3>
@@ -256,25 +287,21 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
   /* projects */
   const projects=[
     {tag:'ML Engineering · Medical Imaging',t:'3D CT Imaging Pipelines',d:'Python pipelines for processing and analyzing 3D CT scans, built during my ML engineering internship at Lawrence Livermore National Laboratory.',art:'ct'},
-    {tag:'Machine Learning · Data Visualization',t:'Exoplanet Habitability Classifier',d:'Classifies NASA exoplanets by habitability with pandas and scikit-learn, plus an interactive Plotly and Streamlit app.',art:'planet'},
-    {tag:'Research · Image Analysis',t:'Glaucoma Imaging Research',d:'Undergraduate data science research in the Ju Lab at UCSD\'s Shiley Eye Institute.',art:'eye'},
-    {tag:'Product · E-commerce Analytics',t:'Video-to-Revenue Dashboard',d:'In development: connects a Shopify store to social accounts and ranks which videos drove revenue.',art:'bars'}
+    {tag:'Research · Image Analysis',t:'Glaucoma Imaging Research',d:'Undergraduate data science research in the Ju Lab at UCSD\'s Shiley Eye Institute.',art:'eye'}
   ];
   const A='var(--art-a)',B='var(--art-b)';
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   const art={
     ct(){let o='';seed=11;for(let y=8;y<200;y+=8)for(let x=6;x<300;x+=8){const r=Math.hypot((x-150)/105,(y-100)/80);let v=r<1?(.55+.45*Math.cos(r*9))*(1-r*.4):0;if(Math.hypot((x-175)/24,(y-85)/18)<1)v*=.1;const rr=v*3.2+rnd()*.4-.2;if(rr>.35)o+=`<circle cx="${x}" cy="${y}" r="${rr.toFixed(2)}" fill="${B}" opacity=".8"/>`}return o+`<rect x="30" y="118" width="240" height="2.5" fill="${A}"/>`},
-    planet(){let o=`<ellipse cx="150" cy="100" rx="122" ry="44" fill="none" stroke="${A}" stroke-width="10" opacity=".85"/>`;[80,170].forEach(rx=>o+=`<ellipse cx="150" cy="100" rx="${rx}" ry="${rx*.36}" fill="none" stroke="${B}" stroke-width="1" opacity=".5"/>`);o+=`<circle cx="150" cy="100" r="17" fill="${B}"/>`;seed=5;for(let i=0;i<50;i++){const a=rnd()*6.283,rx=45+rnd()*130;o+=`<circle cx="${(150+Math.cos(a)*rx).toFixed(1)}" cy="${(100+Math.sin(a)*rx*.36).toFixed(1)}" r="${(1+rnd()*2.4).toFixed(1)}" fill="${B}" opacity=".7"/>`}return o},
-    eye(){let o=`<circle cx="150" cy="100" r="82" fill="none" stroke="${B}" stroke-width="1" opacity=".5"/>`;seed=3;for(let k=0;k<9;k++){let a=k/9*6.283+rnd()*.3,x=170,y=95,d=`M${x} ${y}`;for(let s=0;s<5;s++){a+=rnd()*.5-.25;x+=Math.cos(a)*14;y+=Math.sin(a)*14;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}o+=`<path d="${d}" fill="none" stroke="${B}" stroke-width="${(2.4-k*.15).toFixed(1)}" stroke-linecap="round" opacity=".8"/>`}return o+`<circle cx="170" cy="95" r="19" fill="var(--muted)" stroke="${B}" stroke-width="1.5"/><circle cx="170" cy="95" r="9" fill="${A}"/>`},
-    bars(){const v=[.92,.71,.55,.41,.31,.22];let o='';v.forEach((w,i)=>{const y=32+i*24;o+=`<rect x="56" y="${y}" width="${(w*190).toFixed(0)}" height="14" rx="3" fill="${i?B:A}" opacity="${i?.75:1}"/><rect x="34" y="${y}" width="14" height="14" rx="3" fill="none" stroke="${B}" stroke-width="1.2" opacity=".6"/>`});return o}
+    eye(){let o=`<circle cx="150" cy="100" r="82" fill="none" stroke="${B}" stroke-width="1" opacity=".5"/>`;seed=3;for(let k=0;k<9;k++){let a=k/9*6.283+rnd()*.3,x=170,y=95,d=`M${x} ${y}`;for(let s=0;s<5;s++){a+=rnd()*.5-.25;x+=Math.cos(a)*14;y+=Math.sin(a)*14;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}o+=`<path d="${d}" fill="none" stroke="${B}" stroke-width="${(2.4-k*.15).toFixed(1)}" stroke-linecap="round" opacity=".8"/>`}return o+`<circle cx="170" cy="95" r="19" fill="var(--muted)" stroke="${B}" stroke-width="1.5"/><circle cx="170" cy="95" r="9" fill="${A}"/>`}
   };
   document.getElementById('cards').innerHTML=projects.map(p=>`
-    <a class="card reveal" href="#projects">
+    <div class="card reveal">
       <div class="thumb"><div><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.art]()}</svg></div></div>
       <p class="tag">${esc(p.tag)}</p>
       <h3>${esc(p.t)}</h3>
       <p class="desc">${esc(p.d)}</p>
-    </a>`).join('');
+    </div>`).join('');
 
   /* experience */
   const xp=[['Undergraduate Researcher','Ju Lab, Shiley Eye Institute, UCSD'],['ML Engineering Intern','Lawrence Livermore National Laboratory'],['AI Research Mentee','Stanford University'],['Data Analytics Extern','HP Tech Ventures'],['Data Analyst Intern','BayLinks'],['Tutor','Ohlone College']];
