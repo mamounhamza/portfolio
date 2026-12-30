@@ -360,8 +360,8 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
 
   /* projects */
   const projects=[
-    {tag:'ML Engineering · Medical Imaging',t:'3D CT Imaging Pipelines',d:'Python pipelines for processing and analyzing 3D CT scans, built during my ML engineering internship at Lawrence Livermore National Laboratory.',art:'ct'},
-    {tag:'Research · Image Analysis',t:'Glaucoma Imaging Research',d:'Undergraduate data science research in the Ju Lab at UCSD School of Medicine\'s Shiley Eye Institute.',art:'eye'}
+    {tag:'ML Engineering · CT Imaging',t:'3D CT Imaging Pipelines',d:'Python pipelines for processing and analyzing 3D CT scans, built during my ML engineering internship at Lawrence Livermore National Laboratory.',art:'ct'},
+    {tag:'Research · Medical Image Analysis',t:'Glaucoma Imaging Research',d:'Undergraduate data science research in the Ju Lab at UCSD School of Medicine\'s Shiley Eye Institute.',art:'eye'}
   ];
   const art={
     ct:`<div class="holo" id="ct"><canvas tabindex="0" role="img" aria-label="Interactive illustration: a metal part. Enter runs a CT scan that turns it into slices. Then left and right arrows open and close it, up and down take out a slice, plus and minus zoom, Escape resets."></canvas><p class="hint" aria-hidden="true"></p><button class="scan" type="button">Run CT scan</button><button class="ask" type="button" hidden>Orange or purple?</button><div class="note" role="status" hidden><p><b>Orange spots</b> are real flaws inside the part. <b class="mark">Purple lines</b> are artifacts: marks and noise from the scan itself. Telling them apart was part of my work at Livermore.</p><button type="button" aria-label="Close">&times;</button></div><label><span>Closed</span><input type="range" min="0" max="100" aria-label="Open the stack of slices"><span>Open</span></label></div>`,
