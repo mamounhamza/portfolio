@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="1200" height="800"><defs>
+<radialGradient id="r" gradientUnits="userSpaceOnUse" cx="345" cy="190" r="265"><stop offset="0" stop-color="#F7A05E"/><stop offset=".45" stop-color="#DE6E3C"/><stop offset=".85" stop-color="#A33F27"/><stop offset="1" stop-color="#6E2419"/></radialGradient>
+<radialGradient id="m"><stop offset="0" stop-color="#7A2416" stop-opacity=".75"/><stop offset="1" stop-color="#7A2416" stop-opacity="0"/></radialGradient>
+<radialGradient id="g"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+<radialGradient id="d"><stop offset="0" stop-color="#FFF3D0"/><stop offset="1" stop-color="#FFCB85"/></radialGradient>
+<radialGradient id="b" r=".8"><stop offset="0" stop-color="#16223F"/><stop offset="1" stop-color="#0A0F1E"/></radialGradient>
+<clipPath id="c"><circle cx="300" cy="200" r="232"/></clipPath></defs><rect width="600" height="400" fill="url(#b)"/>
+<g clip-path="url(#c)"><circle cx="300" cy="200" r="232" fill="url(#r)"/><circle cx="238" cy="206" r="62" fill="url(#m)"/><circle cx="392" cy="196" r="85" fill="url(#g)"/>
+<ellipse cx="392" cy="196" rx="36" ry="40" fill="url(#d)"/></g></svg>
