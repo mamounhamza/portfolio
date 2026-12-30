@@ -119,7 +119,9 @@ nav{max-width:80rem;margin:0 auto;padding:0 24px}
 .xp{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--border)}
 .xp li{padding:14px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
 .xp b{font-weight:600}
-.xp span{color:var(--muted-fg)}
+.xp span{font-size:14px;color:var(--muted-fg)}
+.ew .xp p{flex-basis:100%;margin:0;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+.ew .xp .org{color:var(--foreground)}
 .case{display:inline-flex;align-items:center;gap:8px;border-radius:10px;background:var(--case);padding:12px 24px;font-size:14px;font-weight:600;color:#fff;transition:background .2s}
 .dark .case{color:#0a0a0a}
 .case:hover{background:var(--case-hover)}
@@ -345,8 +347,15 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
     </div>`).join('');
 
   /* experience */
-  const xp=[['Undergraduate Researcher','Ju Lab, Shiley Eye Institute, UCSD School of Medicine'],['ML Engineering Intern','Lawrence Livermore National Laboratory'],['AI Research Mentee','Stanford University'],['Data Analytics Extern','HP Tech Ventures'],['Data Analyst Intern','BayLinks'],['STEM Tutor','Ohlone College']];
-  document.getElementById('xp').innerHTML=xp.map(([r,o])=>`<li><b>${esc(r)}</b><span>${esc(o)}</span></li>`).join('');
+  const xp=[
+    ['Undergraduate Researcher','Ju Lab, Shiley Eye Institute, UCSD School of Medicine','Oct 2026 – Present','Image segmentation and data analysis for glaucoma research.'],
+    ['Data Analytics Extern','HP Tech Ventures','Oct – Dec 2025','Cleaned and analyzed datasets with Python, SQL and Excel to find trends and report business insights.'],
+    ['ML Engineering Intern','Lawrence Livermore National Laboratory','Jun – Aug 2025','Built Python tools for X-ray CT image analysis, applying machine learning to support the non-destructive evaluation team.'],
+    ['STEM Tutor','Ohlone College','2024 – 2025','Mentored new engineering students and taught them Python and basic MATLAB.'],
+    ['AI Research Mentee','Stanford University','Sep – Dec 2024','Worked with PhD researchers to study how AI could improve educational outcomes in under-resourced communities.'],
+    ['Data Analyst Intern','BayLinks','Jun – Aug 2023','Tracked engagement and campaign performance in Excel to help guide content strategy.']
+  ];
+  document.getElementById('xp').innerHTML=xp.map(([r,o,w,d])=>`<li><b>${esc(r)}</b>${w?`<span>${esc(w)}</span>`:''}<p class="org">${esc(o)}</p>${d?`<p>${esc(d)}</p>`:''}</li>`).join('');
 
   /* typewriter */
   const lines=['I build software that turns data into decisions.','I turn complex 3D scans into measurable insight.','I turn machine learning into tools people use.'];
