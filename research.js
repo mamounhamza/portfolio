@@ -7,7 +7,7 @@
   /* ---------- CT part: a metal flange, then scan it and pull it apart like a slinky ---------- */
   const ct = document.getElementById('ct');
   if (ct) {
-    const cv = ct.querySelector('canvas'), g = cv.getContext('2d'), slider = ct.querySelector('input'), btn = ct.querySelector('.scan'), hint = ct.querySelector('.hint');
+    const cv = ct.querySelector('canvas'), g = cv.getContext('2d'), slider = ct.querySelector('input'), btn = ct.querySelector('.scan'), hint = ct.querySelector('.hint'), note = ct.querySelector('.note'), ask = ct.querySelector('.ask');
     const N = 15, HUB = 8, R = 104, F = 900, TAU = Math.PI * 2;
     let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
@@ -23,7 +23,18 @@
         const a = rnd() * TAU, r = 3 + rnd() * (i < HUB ? 4 : 1.5), d = lerp(R * .3 + r + 3, q.r - r - 3, rnd()), y = d * Math.cos(a), z = d * Math.sin(a);
         if (q.holes.every(h => h === bore || Math.hypot(h[0] - y, h[1] - z) > h[2] + r + 6) && flaws.every(f => Math.hypot(f.y - y, f.z - z) > 22)) flaws.push({ y, z, r, pts: ring(y, z, r, 12).map(p => [p[0] + rnd() * 2 - 1, p[1] + rnd() * 2 - 1]), mark: ring(y, z, r + 5, 20) });
       }
-      return { k: i - (N - 1) / 2, x: 0, v: 0, out: 0, flaws, q, path: null, z: 0 };
+      // scan artifacts: partial rings around the centre, and streaks between bolt holes
+      const marks = [];
+      for (let t = 0; t < 80 && marks.length < (i < HUB ? 2 : 1); t++) {
+        const d = R * (i < HUB ? .4 + rnd() * .19 : .38 + rnd() * .1), a = rnd() * TAU, len = .9 + rnd() * .8;
+        const arc = Array.from({ length: 22 }, (_, j) => [d * Math.cos(a + len * j / 21), d * Math.sin(a + len * j / 21)]);
+        if (arc.every(p => flaws.every(f => Math.hypot(f.y - p[0], f.z - p[1]) > f.r + 8)) && marks.every(m => Math.abs(m.d - d) > 6)) marks.push({ d, pts: arc });
+      }
+      if (i < HUB && i % 2) {
+        const n = Math.floor(rnd() * 6), A = holes[n], B = holes[(n + 1) % 6], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
+        for (const o of [-4, 0, 4]) marks.push({ d: 0, pts: [[A[0] + u[0] * 14 - u[1] * o, A[1] + u[1] * 14 + u[0] * o], [B[0] - u[0] * 14 - u[1] * o, B[1] - u[1] * 14 + u[0] * o]] });
+      }
+      return { k: i - (N - 1) / 2, x: 0, v: 0, out: 0, flaws, marks, q, path: null, z: 0 };
     });
 
     let on = false, sweep = 0, part = null, open = 0, picked = -1, zoom = 1, zoomTo = 1, yaw = .62, pitch = .2, mx = 0, my = 0, touched = false;
@@ -36,13 +47,17 @@
       cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); scale = w / 600; draw();
     };
     const setOpen = v => { open = clamp(v, 0, 1.12); slider.value = Math.round(clamp(open, 0, 1) * 100); wake(); };
+    // the popup about flaws and scan marks: opens by itself after the first scan, then on request
+    let told = false;
+    const tell = (show, focus) => { note.hidden = !show; ask.hidden = show || !on || !told; if (show) told = true; if (focus) (show ? note.querySelector('button') : ask).focus({ preventScroll: true }); };
+    const intro = () => { if (!on || told) return; told = true; tell(w > 420); };   // small screens only get the button
     const label = () => {
       ct.classList.toggle('scanned', on); btn.textContent = on ? 'Show the part' : 'Run CT scan';
       hint.textContent = on ? 'Pull it apart. Tap a slice.' : 'A solid metal part. What is inside?';
     };
     const scan = () => {
-      on = !on; label(); if (!on) { picked = -1; zoomTo = 1; setOpen(0); }
-      if (still) { sweep = on ? 1 : 0; if (on) setOpen(.65); }
+      on = !on; label(); tell(false); if (!on) { picked = -1; zoomTo = 1; setOpen(0); }
+      if (still) { sweep = on ? 1 : 0; if (on) { setOpen(.65); intro(); } }
       wake();
     };
     const pick = i => { picked = i === picked ? -1 : i; wake(); };
@@ -54,7 +69,7 @@
       const ease = still ? 1 : 1 - Math.exp(-dt * 7);
       yaw = lerp(yaw, ty, ease); pitch = lerp(pitch, tp, ease); zoom = lerp(zoom, zoomTo, ease);
       if (!still) {
-        if (on && sweep < 1) { sweep = Math.min(1, sweep + dt / 1.5); if (sweep === 1) setOpen(.65); }
+        if (on && sweep < 1) { sweep = Math.min(1, sweep + dt / 1.5); if (sweep === 1) { setOpen(.65); setTimeout(intro, 900); } }
         else if (!on && sweep > 0 && slices.every(s => Math.abs(s.x - s.k * gap(0)) < 4 && s.out < .05)) sweep = Math.max(0, sweep - dt / 1.1);
       }
       slices.forEach((s, i) => {
@@ -127,6 +142,8 @@
         g.fillStyle = col([92, 142, 255], [255, 178, 107]) + (.1 + .1 * near + .12 * o) * dim + ')'; g.fill(body, 'evenodd');
         g.lineWidth = 4 * scale; g.strokeStyle = col([96, 150, 255], [255, 160, 80]) + (.1 + .1 * o) * dim + ')'; g.stroke(body);   // glow
         g.lineWidth = Math.max(.8, 1.15 * scale); g.strokeStyle = col([176, 206, 255], [255, 222, 188]) + (.4 + .5 * near) * dim + ')'; g.stroke(body);
+        g.lineWidth = lerp(1.1, 2.2, o) * scale; g.strokeStyle = `rgba(214,140,255,${lerp(.5, .95, o) * dim})`;
+        for (const m of s.marks) { g.beginPath(); m.pts.forEach((p, i) => { const c = at(p); i ? g.lineTo(c[0], c[1]) : g.moveTo(c[0], c[1]); }); g.stroke(); }
         for (const f of s.flaws) {
           const p = new Path2D(); trace(p, f.pts); g.fillStyle = `rgba(255,138,61,${lerp(.45, .95, o) * dim})`; g.fill(p);
           if (o > .3) { const m = new Path2D(); trace(m, f.mark); g.lineWidth = 1.8 * scale; g.strokeStyle = `rgba(255,190,130,${(o - .3) / .7})`; g.stroke(m); }
@@ -197,11 +214,14 @@
       if (k === 'ArrowRight') setOpen(Math.min(1, open + .1)); else if (k === 'ArrowLeft') setOpen(open - .1);
       else if (k === 'ArrowUp' || k === 'ArrowDown') { const n = picked < 0 ? 7 : clamp(picked + (k === 'ArrowUp' ? 1 : -1), 0, N - 1); if (n !== picked) pick(n); }
       else if (k === '+' || k === '=') zoomTo = clamp(zoomTo * 1.2, .7, 2.4); else if (k === '-') zoomTo = clamp(zoomTo / 1.2, .7, 2.4);
-      else if (k === 'Escape') { if (picked >= 0) pick(picked); zoomTo = 1; } else return;
+      else if (k === 'Escape') { if (!note.hidden) tell(false); if (picked >= 0) pick(picked); zoomTo = 1; } else return;
       e.preventDefault(); used(); wake();
     });
     slider.addEventListener('input', () => { if (sweep < 1) { slider.value = 0; return; } setOpen(slider.value / 100); used(); });
     btn.addEventListener('click', scan);
+    ask.addEventListener('click', () => tell(true, true));
+    note.querySelector('button').addEventListener('click', () => tell(false, true));
+    note.addEventListener('keydown', e => { if (e.key === 'Escape') tell(false, true); });
 
     new ResizeObserver(size).observe(cv);
     new IntersectionObserver(([e]) => {
