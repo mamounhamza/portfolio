@@ -87,6 +87,8 @@ nav{max-width:80rem;margin:0 auto;padding:0 24px}
 .shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0B1020}
 .shot img{width:100%;height:auto;transition:transform .5s}
 .shot:hover img{transform:scale(1.03)}
+.phones{display:flex;justify-content:center;gap:16px;padding:24px;background:var(--muted)}
+.phones img{flex:1 1 0;width:0;border-radius:10px}
 .feature h3{font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:600;text-wrap:balance}
 .feature .desc{margin-top:12px;font-size:16px;line-height:1.625;color:var(--muted-fg);text-wrap:pretty}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;padding:20px 0;border-block:1px solid var(--border)}
@@ -137,7 +139,7 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(min-width:768px){.headline{font-size:40px}.tagline{font-size:16px}#home{margin-bottom:-17svh}.who p{font-size:18px}#experience{padding:112px 32px}.sec{padding:128px 32px}}
 @media(min-width:1024px){.headline{font-size:56px}.ct h2{font-size:48px}}
-@media(max-width:767px){.links,.right>.theme-d{display:none}.menu{display:block}.right{gap:8px}.grid,.feature{grid-template-columns:minmax(0,1fr)}.feature{gap:28px;margin:40px 0 80px;text-align:center}.go{justify-content:center}.about{grid-template-columns:minmax(0,1fr);gap:48px}.portrait{max-width:24rem;margin:0 auto}.card,#projects .eyebrow,.lede,.about .eyebrow,.paras,.ew{text-align:center}.ew{margin:0 auto}.ctas{flex-direction:column}.xp li{justify-content:center;text-align:center;flex-direction:column}}
+@media(max-width:767px){.phones img:nth-child(3){display:none}.links,.right>.theme-d{display:none}.menu{display:block}.right{gap:8px}.grid,.feature{grid-template-columns:minmax(0,1fr)}.feature{gap:28px;margin:40px 0 80px;text-align:center}.go{justify-content:center}.about{grid-template-columns:minmax(0,1fr);gap:48px}.portrait{max-width:24rem;margin:0 auto}.card,#projects .eyebrow,.lede,.about .eyebrow,.paras,.ew{text-align:center}.ew{margin:0 auto}.ctas{flex-direction:column}.xp li{justify-content:center;text-align:center;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.headline>span:not(.static){display:none}.headline .static{display:block}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
 </style>
 </head>
@@ -209,6 +211,23 @@ footer{padding:32px 24px;border-top:1px solid var(--border);text-align:center;fo
   <div class="container">
     <h2 class="eyebrow reveal">Selected Work</h2>
     <p class="lede reveal">These projects build on my research and internship experience, from imaging pipelines at a national lab to a live machine learning app, with a focus on turning messy data into software people can use.</p>
+    <article class="feature reveal">
+      <a class="shot phones" href="https://snoot-theta.vercel.app" target="_blank" rel="noopener noreferrer"><img src="snoot-shelf.png" alt="Snoot's collection screen with demo data: Shalimar ranked number 1 with a score of 10.0 above an illustrated bottle" width="780" height="1688"><img src="snoot-ranking.png" alt="Snoot's ranking screen asking which do you like more, Oud Wood or Sauvage, with an illustrated bottle for each" width="780" height="1688"><img src="snoot-dupes.png" alt="Snoot's dupe finder comparing Baccarat Rouge 540, about $360, with Ana Abiyedh Rouge, about $20" width="780" height="1688"></a>
+      <div>
+        <p class="tag">Full-Stack Web App · Personal Project</p>
+        <h3>Snoot: rank the fragrances you own</h3>
+        <p class="desc">Choose between two scents at a time, and Snoot builds your ranked list. It also finds cheaper scents that people compare to expensive ones, suggests what to layer, and lets you follow friends. Built in 2026 with Next.js, TypeScript and PostgreSQL.</p>
+        <dl class="stats">
+          <div><dt>fragrances from 210 houses, each bottle drawn in code</dt><dd>4,273</dd></div>
+          <div><dt>questions at most to place a scent among 1,000 others</dt><dd>10</dd></div>
+          <div><dt>automated tests, including accessibility checks</dt><dd>404</dd></div>
+        </dl>
+        <div class="go">
+          <a class="case" href="https://snoot-theta.vercel.app" target="_blank" rel="noopener noreferrer">Live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="text" href="https://github.com/mamounhamza/snoot" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </div>
+    </article>
     <article class="feature reveal">
       <a class="shot" href="https://heart-disease-new-hospital.streamlit.app/" target="_blank" rel="noopener noreferrer"><img src="heart-disease-app.jpg" alt="The live app: a form with a patient's details, the model's prediction, and a smiling cartoon patient beside a winged heart" width="908" height="605"></a>
       <div>
